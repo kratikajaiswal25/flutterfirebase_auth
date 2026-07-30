@@ -1,3 +1,6 @@
+import 'package:expense_tracker/ui/auth/posts/post_screen.dart';
+import 'package:expense_tracker/utils/utils.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:expense_tracker/ui/auth/signup_screen.dart';
 import 'package:expense_tracker/widget/round_button.dart';
@@ -10,9 +13,11 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
+  bool loading = false;
   final _formKey = GlobalKey<FormState>();
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
+  final _auth = FirebaseAuth.instance;
   @override
 
   void dispose() {
@@ -20,6 +25,29 @@ class _LoginScreenState extends State<LoginScreen> {
     emailController.dispose();
     passwordController.dispose();
   }
+  void login()  {
+    setState(() {
+      loading = true;
+    });
+   _auth.signInWithEmailAndPassword(
+      email: emailController.text.toString(),
+      password: passwordController.text.toString()
+
+    ).then((value) {
+     Utils().toastMessage(value.user!.email.toString());
+    Navigator.push(context, MaterialPageRoute(builder: (context)=>const PostScreen()));
+    setState(() {
+      loading = false;
+    });
+    }).onError((error, stackTrace) {
+      debugPrint(error.toString());
+     Utils().toastMessage(error.toString());
+     setState(() {
+       loading = false;
+     });
+    });
+  }
+  @override
   Widget build(BuildContext context) {
     return WillPopScope(
       onWillPop: () async {
@@ -73,10 +101,11 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               ],)),
                SizedBox(height: 50,),
-            RoundButton(title: 'Login',onTap:(){
+            RoundButton(title: 'Login',
+            loading: loading,
+            onTap:(){
               if(_formKey.currentState!.validate()){
-                print('Email: ${emailController.text}');
-                print('Password: ${passwordController.text}');
+               login();
               }
             }),
             const SizedBox(height: 30,),
