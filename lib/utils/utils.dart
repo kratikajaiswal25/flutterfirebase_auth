@@ -3,10 +3,6 @@ import 'package:fluttertoast/fluttertoast.dart';
 
 
 class Utils {
-  get Fluttertoast => null;
-
-
-
   void toastMessage(String message) {
     Fluttertoast.showToast(
         msg: message,
@@ -19,12 +15,4 @@ class Utils {
   }
 }
 
-class Toast {
-  static const LENGTH_LONG = 1;
-  static const BOTTOM = 2;
-}
-
-class ToastGravity {
-  static const BOTTOM = 2;
-}
 
