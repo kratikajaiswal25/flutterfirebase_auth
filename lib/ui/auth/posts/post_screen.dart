@@ -29,5 +29,11 @@ class _PostScreenState extends State<PostScreen> {
         SizedBox(width: 10,),]
       
       ),
+       floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          
+        },
+        child: const Icon(Icons.add),
+      ),
     );
   }}
