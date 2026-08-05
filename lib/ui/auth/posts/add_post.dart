@@ -1,3 +1,4 @@
+import 'package:expense_tracker/utils/utils.dart';
 import 'package:expense_tracker/widget/round_button.dart';
 import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter/material.dart';
@@ -42,8 +43,23 @@ class _AddPostState extends State<AddPost> {
             RoundButton(
               title: 'Add Post',
               onTap: () {
-                dataBaseRef.child('1').set({
+                setState(() {
+                  loading = true;
+                });
+
+                dataBaseRef.child(DateTime.now().millisecondsSinceEpoch.toString()).set({
                   'title': postController.text.toString(),
+                  'id': DateTime.now().millisecondsSinceEpoch.toString(),
+                }).then((value){
+                  Utils().toastMessage('Post Added');
+                  setState(() {
+                    loading = false;
+                  });
+                }).onError((error, stackTrace){
+                  Utils().toastMessage(error.toString());
+                  setState(() {
+                    loading = false;
+                  });
                 });
               },
             ),

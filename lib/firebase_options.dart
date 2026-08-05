@@ -47,6 +47,8 @@ class DefaultFirebaseOptions {
     projectId: 'fir-buildapp-4e6b6',
     authDomain: 'fir-buildapp-4e6b6.firebaseapp.com',
     storageBucket: 'fir-buildapp-4e6b6.firebasestorage.app',
+    // Realtime Database URL - update this if your project's URL is different.
+    databaseURL: 'https://fir-buildapp-4e6b6-default-rtdb.firebaseio.com',
     measurementId: 'G-5PE9E45TE1',
   );
 
